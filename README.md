@@ -104,6 +104,7 @@ Details: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Completed work will be added 
 
 - [Network configuration](docs/network-configuration.md)
 - [Firewall troubleshooting walkthrough](docs/troubleshooting.md)
+- [Windows 11 VM black screen during startup](docs/windows-vm-boot-troubleshooting.md)
 - [Linux log analysis and live monitoring](docs/linux-log-analysis.md)
 - [Screenshot inventory](docs/evidence.md)
 - [Project roadmap](PROJECT_ROADMAP.md)
