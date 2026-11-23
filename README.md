@@ -4,7 +4,7 @@
 
 A growing, hands-on lab for Windows/Linux administration, networking, security monitoring, and investigation practice. This is an **educational environment**, not a production SOC. The initial phase was completed in November 2026 during practical SOC Analyst and Ethical Hacking training.
 
-> **Current status — Phase 1 complete; Linux log practice documented:** The VMs have verified connectivity. On Kali, I have also inspected local logs, searched an authentication failure, and verified a tagged event in the live journal. Windows log analysis, SIEM deployment, and incident investigation remain **planned**.
+> **Current status — Phase 1 complete; Linux log practice documented:** The VMs have verified connectivity. On Kali, I have also inspected local logs, searched an authentication failure, and verified a tagged event in the live journal, and traced a local HTTP request in Apache. I also verified connectivity to a practice VM on a separate host-only network. Windows log analysis, SIEM deployment, and incident investigation remain **planned**.
 
 ## What I've built
 
@@ -28,6 +28,8 @@ On **November 18, 2026**, I extended the lab with introductory Linux log practic
 **[Read the walkthrough and view six screenshots →](docs/linux-log-analysis.md)**
 
 This milestone demonstrates local log inspection and event verification, not a deployed SIEM or a confirmed attack investigation.
+
+On November 22, I traced a local curl request to its Apache access-log entry and used the recorded HTTP version and status to explain a command-line typo. [Apache access log walkthrough](docs/apache-access-log-analysis.md)
 
 ## Environment
 
@@ -53,7 +55,7 @@ flowchart LR
     K -. "Package downloads" .-> N
 ```
 
-Both VMs communicate over the isolated **Security-Lab** internal network. Kali also has a *separate* NAT adapter used for software repository access. Intentionally vulnerable practice targets will remain on separate isolated networks without internet-facing adapters.
+Both VMs communicate over the isolated **Security-Lab** internal network. Kali also has a *separate* NAT adapter used for software repository access. In a separate exercise, I connected Kali and a Metasploitable 2 guest on a VirtualBox host-only network (`192.168.56.0/24`). Kali received four replies from the guest in four attempts. [Host-only network setup and verification](docs/host-only-network.md)
 
 ## Troubleshooting highlight
 
@@ -69,7 +71,7 @@ Read the [detailed troubleshooting case study](docs/troubleshooting.md) and [net
 
 ## Portfolio evidence
 
-The 13 original setup screenshots and six Linux log screenshots (19 total) are now published in the [screenshots/](screenshots/) directory, with a linked [evidence inventory](docs/evidence.md) documenting each image. Highlights from the connectivity tests:
+The 13 original setup screenshots, six Linux log screenshots, two Apache screenshots, and four host-only network screenshots (25 total) are now published in the [screenshots/](screenshots/) directory, with a linked [evidence inventory](docs/evidence.md) documenting each image. Highlights from the connectivity tests:
 
 | Windows → Kali: 4/4 successful | Kali → Windows: 4/4 successful |
 | --- | --- |
@@ -89,7 +91,7 @@ The complete evidence set includes VM desktops, VirtualBox network settings, sta
 - [ ] Install Splunk or Wazuh and ingest logs
 - [ ] Develop SIEM dashboards, searches, and alerts
 - [ ] Investigate a simulated incident and document findings
-- [ ] Build a separately isolated, intentionally vulnerable ethical hacking lab
+- [x] Connect a practice VM to a separate host-only network and verify reachability from Kali
 
 Details: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Completed work will be added in new commits with supporting evidence.
 
@@ -103,9 +105,11 @@ Details: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Completed work will be added 
 ## Documentation
 
 - [Network configuration](docs/network-configuration.md)
+- [Host-only network setup and verification](docs/host-only-network.md)
 - [Firewall troubleshooting walkthrough](docs/troubleshooting.md)
 - [Windows 11 VM black screen during startup](docs/windows-vm-boot-troubleshooting.md)
 - [Linux log analysis and live monitoring](docs/linux-log-analysis.md)
+- [Apache access log analysis](docs/apache-access-log-analysis.md)
 - [Screenshot inventory](docs/evidence.md)
 - [Project roadmap](PROJECT_ROADMAP.md)
 

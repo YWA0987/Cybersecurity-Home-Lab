@@ -2,7 +2,7 @@
 
 The **13 original setup screenshots** were extracted from the Week 1 SOC Analyst and Ethical Hacking setup reports and published without the original report covers or student identifier.
 
-Six additional screenshots document local Linux log practice on November 18, 2026 (19 images total). Only relevant VM images are included; report headers, student identifiers, and course-completion pages are excluded.
+Six additional screenshots document local Linux log practice on November 18, 2026 and two capture the Apache request test on November 22. Four more document the host-only network test, bringing the total to 25. Only relevant VM images are included; report headers, student identifiers, and course-completion pages are excluded.
 
 They support the technical claims in the [main README](../README.md), [network configuration](network-configuration.md), and [firewall troubleshooting case study](troubleshooting.md).
 
@@ -57,3 +57,23 @@ See the [full walkthrough](linux-log-analysis.md) for commands, observations, an
 | [Live journal confirmation](../screenshots/linux-logs/06-live-journal-confirmation.png) | The same tagged message appears in the live journal. |
 
 These images show local inspection and event verification, not remote collection, SIEM ingestion, or completed incident response.
+
+## Apache access log analysis — November 22, 2026
+
+| Image | What it demonstrates |
+| --- | --- |
+| [Before the request](../screenshots/apache-logs/01-empty-access-log.png) | The access log was zero bytes. |
+| [After the request](../screenshots/apache-logs/02-local-request.png) | Apache recorded a local HTTP/1.0 request for the homepage and a 200 response. |
+
+[Read the Apache walkthrough](apache-access-log-analysis.md)
+
+## Host-only network verification — November 22, 2026
+
+| Image | Observation |
+| --- | --- |
+| [Practice VM adapter](../screenshots/host-only-network/target-adapter.png) | VirtualBox shows a connected host-only adapter. |
+| [Kali adapter](../screenshots/host-only-network/kali-adapter.png) | Kali uses the same named host-only adapter. |
+| [Guest address](../screenshots/host-only-network/target-address.png) | The guest reports 192.168.56.101/24 on eth0. |
+| [Connectivity test](../screenshots/host-only-network/ping-from-kali.png) | All four echo requests from Kali received replies. |
+
+[Read the network walkthrough](host-only-network.md)

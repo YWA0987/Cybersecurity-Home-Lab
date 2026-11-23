@@ -17,8 +17,9 @@ This is a **living checklist**, not a list of completed experience. Each future 
 - [x] Search the current journal for a local sudo authentication failure
 - [ ] Use Windows Event Viewer to inspect relevant security and system events
 - [x] Generate a safe local journal event with logger and verify it in journalctl -f
+- [x] Trace a local HTTP request and interpret the corresponding [Apache access-log entry](docs/apache-access-log-analysis.md)
 
-Linux portion documented on November 18, 2026: [walkthrough and screenshots](docs/linux-log-analysis.md). Windows Event Viewer work remains pending.
+Linux journal practice documented on November 18, 2026: [walkthrough and screenshots](docs/linux-log-analysis.md). Windows Event Viewer work remains pending.
 
 ## Phase 3: Wireshark — PLANNED
 - [ ] Capture traffic generated between controlled lab systems
@@ -36,8 +37,8 @@ Linux portion documented on November 18, 2026: [walkthrough and screenshots](doc
 - [ ] Document evidence, timeline, reasoning, and uncertainty
 - [ ] Write a professional incident report with suggested mitigations
 
-## Optional ethical hacking track — PLANNED
-- [ ] Create a separate isolated network for deliberately vulnerable systems
+## Optional ethical hacking track — IN PROGRESS
+- [x] Set up a practice VM on a separate host-only network and [verify connectivity from Kali](docs/host-only-network.md)
 - [ ] Establish authorized targets and scope
 - [ ] Perform controlled reconnaissance and web application testing
 - [ ] Publish sanitized findings, risk descriptions, and remediation guidance
