@@ -1,4 +1,4 @@
-# Screenshot Evidence — Virtualized Cybersecurity Home Lab
+# Lab evidence — Virtualized Cybersecurity Home Lab
 
 The **13 original setup screenshots** were extracted from the Week 1 SOC Analyst and Ethical Hacking setup reports and published without the original report covers or student identifier.
 
@@ -77,3 +77,7 @@ These images show local inspection and event verification, not remote collection
 | [Connectivity test](../screenshots/host-only-network/ping-from-kali.png) | All four echo requests from Kali received replies. |
 
 [Read the network walkthrough](host-only-network.md)
+
+## Nmap service inventory — November 28, 2026
+
+The [scan excerpts](../evidence/nmap/2026-11-28-scan-excerpts.txt) include the host discovery total, representative service rows, and the OS fingerprint result. Bracketed notes identify counts calculated from the full text files. The [inventory write-up](nmap-service-inventory.md) explains how I identified the practice VM and what the port counts cover.

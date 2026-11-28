@@ -1,0 +1,20 @@
+VirtualBox host-only lab | 2026-11-28 | Nmap 7.991
+Selected output from three saved scans. Bracketed notes are editorial.
+
+host-discovery.txt
+# Nmap done at Sat Nov 28 15:45:09 2026 -- 256 IP addresses (4 hosts up) scanned in 5.83 seconds
+
+service-scan.txt
+Not shown: 977 closed tcp ports (reset)
+[Count of distinct open TCP port rows: 23. Total with closed ports: 1000.]
+[Two example rows below retain only PORT, STATE and SERVICE.]
+80/tcp  open  http
+5432/tcp  open  postgresql
+# Nmap done at Sat Nov 28 15:46:15 2026 -- 1 IP address (1 host up) scanned in 13.94 seconds
+
+aggressive-scan.txt
+[The same 23 distinct TCP ports were listed as open in this file.]
+|_Not valid after:  2010-04-16T14:07:45
+No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+Network Distance: 1 hop
+# Nmap done at Sat Nov 28 15:49:07 2026 -- 1 IP address (1 host up) scanned in 34.41 seconds

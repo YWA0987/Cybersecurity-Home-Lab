@@ -21,3 +21,5 @@ From Kali, I ran `ping -c 4 192.168.56.101`. All four requests received replies,
 ![Four ICMP echo requests sent from Kali and four replies received](../screenshots/host-only-network/ping-from-kali.png)
 
 The adapter settings show how I connected the guests. The replies verify that the practice VM was reachable from Kali on that address during the test. Service availability and internet reachability were outside the scope of this check.
+
+I followed up with a [TCP service inventory of the same guest](nmap-service-inventory.md).

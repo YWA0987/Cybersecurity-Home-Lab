@@ -1,10 +1,10 @@
 # Virtualized Cybersecurity Home Lab
 
-**VirtualBox · Kali Linux · Windows 11 · IPv4 Networking · Windows Firewall · Linux Logs**
+**VirtualBox · Kali Linux · Windows 11 · IPv4 Networking · Windows Firewall · Linux Logs · Nmap**
 
 A growing, hands-on lab for Windows/Linux administration, networking, security monitoring, and investigation practice. This is an **educational environment**, not a production SOC. The initial phase was completed in November 2026 during practical SOC Analyst and Ethical Hacking training.
 
-> **Current status — Phase 1 complete; Linux log practice documented:** The VMs have verified connectivity. On Kali, I have also inspected local logs, searched an authentication failure, and verified a tagged event in the live journal, and traced a local HTTP request in Apache. I also verified connectivity to a practice VM on a separate host-only network. Windows log analysis, SIEM deployment, and incident investigation remain **planned**.
+> **Current status — Phase 1 complete; Linux log practice documented:** The VMs have verified connectivity. On Kali, I inspected an authentication failure, verified a live journal event, and traced a local HTTP request in Apache. On a separate host-only network, I used Nmap to inventory the services visible on my practice VM. Windows log analysis, SIEM deployment, and incident investigation remain **planned**.
 
 ## What I've built
 
@@ -57,6 +57,8 @@ flowchart LR
 
 Both VMs communicate over the isolated **Security-Lab** internal network. Kali also has a *separate* NAT adapter used for software repository access. In a separate exercise, I connected Kali and a Metasploitable 2 guest on a VirtualBox host-only network (`192.168.56.0/24`). Kali received four replies from the guest in four attempts. [Host-only network setup and verification](docs/host-only-network.md)
 
+On November 28, Nmap reported four hosts up on the host-only subnet. I matched my practice VM to its discovery entry and counted 23 open ports among 1,000 TCP ports tested on that guest. [Service inventory and scan evidence](docs/nmap-service-inventory.md)
+
 ## Troubleshooting highlight
 
 **Problem:** Windows could ping Kali, but a Kali-to-Windows ping returned **100% packet loss**.
@@ -92,6 +94,7 @@ The complete evidence set includes VM desktops, VirtualBox network settings, sta
 - [ ] Develop SIEM dashboards, searches, and alerts
 - [ ] Investigate a simulated incident and document findings
 - [x] Connect a practice VM to a separate host-only network and verify reachability from Kali
+- [x] Inventory the practice VM’s reachable TCP services with Nmap
 
 Details: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Completed work will be added in new commits with supporting evidence.
 
@@ -106,11 +109,12 @@ Details: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Completed work will be added 
 
 - [Network configuration](docs/network-configuration.md)
 - [Host-only network setup and verification](docs/host-only-network.md)
+- [Nmap service inventory](docs/nmap-service-inventory.md)
 - [Firewall troubleshooting walkthrough](docs/troubleshooting.md)
 - [Windows 11 VM black screen during startup](docs/windows-vm-boot-troubleshooting.md)
 - [Linux log analysis and live monitoring](docs/linux-log-analysis.md)
 - [Apache access log analysis](docs/apache-access-log-analysis.md)
-- [Screenshot inventory](docs/evidence.md)
+- [Lab evidence index](docs/evidence.md)
 - [Project roadmap](PROJECT_ROADMAP.md)
 
 **Skills demonstrated:** VirtualBox, Windows, Kali Linux, Linux commands, IPv4 networking, static IPs, ICMP, Windows Firewall, PowerShell elevation, systematic troubleshooting, journalctl, grep, tail, logger, introductory authentication-log interpretation, technical documentation.

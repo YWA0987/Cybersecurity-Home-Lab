@@ -39,8 +39,9 @@ Linux journal practice documented on November 18, 2026: [walkthrough and screens
 
 ## Optional ethical hacking track — IN PROGRESS
 - [x] Set up a practice VM on a separate host-only network and [verify connectivity from Kali](docs/host-only-network.md)
-- [ ] Establish authorized targets and scope
-- [ ] Perform controlled reconnaissance and web application testing
+- [x] Identify the practice VM and document its [TCP service inventory](docs/nmap-service-inventory.md)
+- [ ] Define the scope for web application testing
+- [ ] Perform controlled web application testing
 - [ ] Publish sanitized findings, risk descriptions, and remediation guidance
 
 ## Update process
