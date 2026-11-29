@@ -2,7 +2,7 @@
 
 The **13 original setup screenshots** were extracted from the Week 1 SOC Analyst and Ethical Hacking setup reports and published without the original report covers or student identifier.
 
-Six additional screenshots document local Linux log practice on November 18, 2026 and two capture the Apache request test on November 22. Four more document the host-only network test, bringing the total to 25. Only relevant VM images are included; report headers, student identifiers, and course-completion pages are excluded.
+Six additional screenshots document local Linux log practice on November 18, 2026 and two capture the Apache request test on November 22. Four document the host-only network test. Two Wireshark screenshots from November 29 bring the total to 27. Report headers, student identifiers, and course-completion pages are omitted from the public images.
 
 They support the technical claims in the [main README](../README.md), [network configuration](network-configuration.md), and [firewall troubleshooting case study](troubleshooting.md).
 
@@ -81,3 +81,12 @@ These images show local inspection and event verification, not remote collection
 ## Nmap service inventory — November 28, 2026
 
 The [scan excerpts](../evidence/nmap/2026-11-28-scan-excerpts.txt) include the host discovery total, representative service rows, and the OS fingerprint result. Bracketed notes identify counts calculated from the full text files. The [inventory write-up](nmap-service-inventory.md) explains how I identified the practice VM and what the port counts cover.
+
+## Wireshark browser capture — November 29, 2026
+
+| Image | What it shows |
+| --- | --- |
+| [HTTP request and response](../screenshots/wireshark/http-request-response.png) | With the `http` filter applied, frame 429 shows the request for `/success.txt?ipv4` and frame 434 shows the 200 OK reply. |
+| [DNS queries and responses](../screenshots/wireshark/dns-queries-responses.png) | The `dns` filter displays both query and response rows from the same browser capture. |
+
+[Read the Wireshark walkthrough](wireshark-traffic-analysis.md)

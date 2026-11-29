@@ -18,3 +18,9 @@ Nmap reported four hosts up on the VirtualBox host-only subnet. I matched the IP
 These counts cover one VM and the 1,000 TCP ports tested from Kali that day. UDP and the remaining TCP ports were outside the inventory.
 
 [View selected text output from the three scans](../evidence/nmap/2026-11-28-scan-excerpts.txt)
+
+## SMB share visibility and permissions
+
+On November 29, 2026, I followed up on the practice VM’s file-sharing service. Its main SMB account listing returned **35 distinct account names**. That count excludes the tool’s built-in list of candidate names.
+
+The VM advertised **five shares**. In the access check, **one share** could be mapped and its directory listed. All five showed `N/A` for writing, so write permission remained unverified.

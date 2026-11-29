@@ -1,10 +1,10 @@
 # Virtualized Cybersecurity Home Lab
 
-**VirtualBox · Kali Linux · Windows 11 · IPv4 Networking · Windows Firewall · Linux Logs · Nmap**
+**VirtualBox · Kali Linux · Windows 11 · IPv4 Networking · Windows Firewall · Linux Logs · Nmap · Wireshark**
 
 A growing, hands-on lab for Windows/Linux administration, networking, security monitoring, and investigation practice. This is an **educational environment**, not a production SOC. The initial phase was completed in November 2026 during practical SOC Analyst and Ethical Hacking training.
 
-> **Current status — Phase 1 complete; Linux log practice documented:** The VMs have verified connectivity. On Kali, I inspected an authentication failure, verified a live journal event, and traced a local HTTP request in Apache. On a separate host-only network, I used Nmap to inventory the services visible on my practice VM. Windows log analysis, SIEM deployment, and incident investigation remain **planned**.
+> **Phase 1 is complete.** On Kali, I verified VM connectivity, inspected Linux and Apache logs, and traced a Firefox request to its HTTP response in Wireshark. On a separate host-only network, I inventoried the practice VM’s services with Nmap and checked SMB share permissions. Windows log analysis, SIEM deployment, and incident investigation remain **planned**.
 
 ## What I've built
 
@@ -57,7 +57,7 @@ flowchart LR
 
 Both VMs communicate over the isolated **Security-Lab** internal network. Kali also has a *separate* NAT adapter used for software repository access. In a separate exercise, I connected Kali and a Metasploitable 2 guest on a VirtualBox host-only network (`192.168.56.0/24`). Kali received four replies from the guest in four attempts. [Host-only network setup and verification](docs/host-only-network.md)
 
-On November 28, Nmap reported four hosts up on the host-only subnet. I matched my practice VM to its discovery entry and counted 23 open ports among 1,000 TCP ports tested on that guest. [Service inventory and scan evidence](docs/nmap-service-inventory.md)
+On November 28, Nmap reported four hosts up on the host-only subnet. I matched my practice VM to its discovery entry and counted 23 open ports among 1,000 TCP ports tested on that guest. I followed up on November 29 by checking which SMB shares permitted directory listing. [Service inventory and SMB findings](docs/nmap-service-inventory.md)
 
 ## Troubleshooting highlight
 
@@ -73,13 +73,13 @@ Read the [detailed troubleshooting case study](docs/troubleshooting.md) and [net
 
 ## Portfolio evidence
 
-The 13 original setup screenshots, six Linux log screenshots, two Apache screenshots, and four host-only network screenshots (25 total) are now published in the [screenshots/](screenshots/) directory, with a linked [evidence inventory](docs/evidence.md) documenting each image. Highlights from the connectivity tests:
+The [screenshot collection](screenshots/) contains 27 images covering VM setup, connectivity, local logs, Apache, and Wireshark. The [evidence index](docs/evidence.md) explains each one. Two of the original connectivity tests are shown below.
 
 | Windows → Kali: 4/4 successful | Kali → Windows: 4/4 successful |
 | --- | --- |
 | ![Windows ping to Kali](screenshots/windows-to-kali-success.png) | ![Kali ping to Windows](screenshots/kali-to-windows-success.png) |
 
-The complete evidence set includes VM desktops, VirtualBox network settings, static IP configuration, the initial blocked ping, the administrator privilege error, the firewall rule, and NAT verification.
+The original setup screenshots also show VM desktops, VirtualBox network settings, static IP configuration, the initial blocked ping, the administrator privilege error, the firewall rule, and NAT verification.
 
 ## Roadmap
 
@@ -89,7 +89,8 @@ The complete evidence set includes VM desktops, VirtualBox network settings, sta
 - [x] Configure Kali's separate NAT connection for package updates
 - [x] Practice local Linux log inspection and verify a live journal test event
 - [ ] Inspect Windows security and system events
-- [ ] Capture and interpret Wireshark traffic
+- [x] Capture and interpret Firefox HTTP and DNS traffic on Kali in [Wireshark](docs/wireshark-traffic-analysis.md)
+- [ ] Capture traffic between two controlled lab VMs
 - [ ] Install Splunk or Wazuh and ingest logs
 - [ ] Develop SIEM dashboards, searches, and alerts
 - [ ] Investigate a simulated incident and document findings
@@ -103,18 +104,19 @@ Details: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Completed work will be added 
 - The Windows evaluation image displayed an expired evaluation/activation warning. Licensing status needs resolution before continued use.
 - These results were produced in **my own virtual lab**; no third-party systems were tested.
 - Lab VM images, credentials, private data, and internship reports are not included.
-- This repository currently demonstrates virtualized networking, troubleshooting, and introductory Linux log inspection, **not yet** operational SIEM monitoring or incident response.
+- The documented exercises cover VM networking, troubleshooting, Linux logs, service inventory, and packet analysis. Operational SIEM monitoring and incident response are planned.
 
 ## Documentation
 
 - [Network configuration](docs/network-configuration.md)
 - [Host-only network setup and verification](docs/host-only-network.md)
-- [Nmap service inventory](docs/nmap-service-inventory.md)
+- [Nmap service inventory and SMB share permissions](docs/nmap-service-inventory.md)
 - [Firewall troubleshooting walkthrough](docs/troubleshooting.md)
 - [Windows 11 VM black screen during startup](docs/windows-vm-boot-troubleshooting.md)
 - [Linux log analysis and live monitoring](docs/linux-log-analysis.md)
 - [Apache access log analysis](docs/apache-access-log-analysis.md)
+- [Wireshark traffic analysis](docs/wireshark-traffic-analysis.md)
 - [Lab evidence index](docs/evidence.md)
 - [Project roadmap](PROJECT_ROADMAP.md)
 
-**Skills demonstrated:** VirtualBox, Windows, Kali Linux, Linux commands, IPv4 networking, static IPs, ICMP, Windows Firewall, PowerShell elevation, systematic troubleshooting, journalctl, grep, tail, logger, introductory authentication-log interpretation, technical documentation.
+**Skills demonstrated:** VirtualBox, Windows, Kali Linux, Linux commands, IPv4 networking, static IPs, ICMP, Windows Firewall, PowerShell elevation, systematic troubleshooting, journalctl, grep, tail, logger, introductory authentication-log interpretation, Wireshark display filters, HTTP and DNS packet analysis, technical documentation.

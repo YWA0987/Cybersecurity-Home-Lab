@@ -21,10 +21,11 @@ This is a **living checklist**, not a list of completed experience. Each future 
 
 Linux journal practice documented on November 18, 2026: [walkthrough and screenshots](docs/linux-log-analysis.md). Windows Event Viewer work remains pending.
 
-## Phase 3: Wireshark — PLANNED
-- [ ] Capture traffic generated between controlled lab systems
-- [ ] Identify protocols, source and destination IP addresses, and relevant packet details
-- [ ] Publish sanitized screenshots or synthesized examples
+## Phase 3: Wireshark — IN PROGRESS
+
+- [x] Capture browser traffic on Kali and use display filters to identify HTTP, DNS, and traffic to or from the VM
+- [x] Match a Firefox GET request with its HTTP response and publish [two packet-list screenshots](docs/wireshark-traffic-analysis.md)
+- [ ] Capture and analyze traffic between two controlled lab VMs
 
 ## Phase 4: SIEM deployment — PLANNED
 - [ ] Choose Splunk or Wazuh and review resource requirements for a 16 GB host
@@ -40,6 +41,7 @@ Linux journal practice documented on November 18, 2026: [walkthrough and screens
 ## Optional ethical hacking track — IN PROGRESS
 - [x] Set up a practice VM on a separate host-only network and [verify connectivity from Kali](docs/host-only-network.md)
 - [x] Identify the practice VM and document its [TCP service inventory](docs/nmap-service-inventory.md)
+- [x] Compare the advertised SMB shares with [verified directory-listing access](docs/nmap-service-inventory.md#smb-share-visibility-and-permissions)
 - [ ] Define the scope for web application testing
 - [ ] Perform controlled web application testing
 - [ ] Publish sanitized findings, risk descriptions, and remediation guidance
