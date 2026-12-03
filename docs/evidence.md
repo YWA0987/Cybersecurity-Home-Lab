@@ -93,11 +93,12 @@ The [scan excerpts](../evidence/nmap/2026-11-28-scan-excerpts.txt) include the h
 
 ## Wazuh deployment and vulnerability review — December 2, 2026
 
-| Image | What it shows |
+| Evidence | What it shows |
 | --- | --- |
 | [Wazuh appliance import](../screenshots/wazuh/appliance-import.png) | VirtualBox lists Wazuh v4.14.11 OVA as the imported appliance product. |
 | [Dashboard forwarding rule](../screenshots/wazuh/loopback-forwarding.png) | VirtualBox maps TCP port 8443 on the host loopback address to guest port 443. |
 | [Wazuh overview](../screenshots/wazuh/overview.png) | The dashboard shows zero registered agents alongside its alert counts for the last 24 hours. |
 | [Scan completion](../screenshots/vulnerability-triage/scan-completion.png) | The separate Nmap run finished in 340.66 seconds and reported one host up. |
+| [Selected Nmap output](../evidence/nmap/2026-12-02-vulnerability-scan-excerpts.txt) | The December scan covered 1,000 TCP ports on one VM. The excerpt records the two encryption findings, the provisional web result, and a count of script errors. |
 
 [Wazuh deployment walkthrough](wazuh-siem-deployment.md) · [Vulnerability findings and proposed fixes](vulnerability-scan-triage.md)
