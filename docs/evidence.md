@@ -2,7 +2,7 @@
 
 The **13 original setup screenshots** were extracted from the Week 1 SOC Analyst and Ethical Hacking setup reports and published without the original report covers or student identifier.
 
-Six additional screenshots document local Linux log practice on November 18, 2026 and two capture the Apache request test on November 22. Four document the host-only network test. Two Wireshark screenshots from November 29 bring the total to 27. Report headers, student identifiers, and course-completion pages are omitted from the public images.
+Six additional screenshots document local Linux log practice on November 18, 2026 and two capture the Apache request test on November 22. Four document the host-only network test. Two Wireshark screenshots from November 29 brought the November total to 27. Three Wazuh screenshots and one scan completion screenshot from December 2 bring the collection to 31. Report headers, student identifiers, and course-completion pages are omitted from the public images.
 
 They support the technical claims in the [main README](../README.md), [network configuration](network-configuration.md), and [firewall troubleshooting case study](troubleshooting.md).
 
@@ -41,7 +41,7 @@ They support the technical claims in the [main README](../README.md), [network c
 - Screenshots are from an **isolated educational lab**, not a production environment.
 - The Windows VM displayed an expired evaluation/activation warning; this remains a documented limitation.
 - Private lab addresses (192.168.50.0/24) are included for reproducibility. No passwords, VM disks, or original internship report PDFs are published here.
-- The screenshots demonstrate **networking, setup and troubleshooting**, not a completed SIEM deployment.
+- The Wazuh overview records the agent and alert counts at the time of sign-in. Endpoint enrollment and log collection are pending.
 
 ## Linux log inspection and monitoring — November 18, 2026
 
@@ -90,3 +90,14 @@ The [scan excerpts](../evidence/nmap/2026-11-28-scan-excerpts.txt) include the h
 | [DNS queries and responses](../screenshots/wireshark/dns-queries-responses.png) | The `dns` filter displays both query and response rows from the same browser capture. |
 
 [Read the Wireshark walkthrough](wireshark-traffic-analysis.md)
+
+## Wazuh deployment and vulnerability review — December 2, 2026
+
+| Image | What it shows |
+| --- | --- |
+| [Wazuh appliance import](../screenshots/wazuh/appliance-import.png) | VirtualBox lists Wazuh v4.14.11 OVA as the imported appliance product. |
+| [Dashboard forwarding rule](../screenshots/wazuh/loopback-forwarding.png) | VirtualBox maps TCP port 8443 on the host loopback address to guest port 443. |
+| [Wazuh overview](../screenshots/wazuh/overview.png) | The dashboard shows zero registered agents alongside its alert counts for the last 24 hours. |
+| [Scan completion](../screenshots/vulnerability-triage/scan-completion.png) | The separate Nmap run finished in 340.66 seconds and reported one host up. |
+
+[Wazuh deployment walkthrough](wazuh-siem-deployment.md) · [Vulnerability findings and proposed fixes](vulnerability-scan-triage.md)

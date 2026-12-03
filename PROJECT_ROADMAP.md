@@ -27,11 +27,14 @@ Linux journal practice documented on November 18, 2026: [walkthrough and screens
 - [x] Match a Firefox GET request with its HTTP response and publish [two packet-list screenshots](docs/wireshark-traffic-analysis.md)
 - [ ] Capture and analyze traffic between two controlled lab VMs
 
-## Phase 4: SIEM deployment — PLANNED
-- [ ] Choose Splunk or Wazuh and review resource requirements for a 16 GB host
-- [ ] Install/configure the SIEM
-- [ ] Ingest Windows/Linux logs and verify event arrival
-- [ ] Create and test dashboards and alerts
+## Phase 4: SIEM deployment — IN PROGRESS
+
+- [x] Import the Wazuh appliance into VirtualBox
+- [x] Configure local access and [verify dashboard sign-in and agent status](docs/wazuh-siem-deployment.md)
+- [ ] Review resource requirements for endpoint monitoring on the 16 GB host
+- [ ] Enroll a lab endpoint and verify that a test event arrives in Wazuh
+- [ ] Verify log ingestion from both Windows and Linux
+- [ ] Create and test custom dashboards and alerts
 
 ## Phase 5: Security investigation — PLANNED
 - [ ] Investigate suspicious activity from a controlled lab exercise or shareable dataset
@@ -42,9 +45,10 @@ Linux journal practice documented on November 18, 2026: [walkthrough and screens
 - [x] Set up a practice VM on a separate host-only network and [verify connectivity from Kali](docs/host-only-network.md)
 - [x] Identify the practice VM and document its [TCP service inventory](docs/nmap-service-inventory.md)
 - [x] Compare the advertised SMB shares with [verified directory-listing access](docs/nmap-service-inventory.md#smb-share-visibility-and-permissions)
+- [x] Review the practice VM scan and [prioritize findings and proposed fixes](docs/vulnerability-scan-triage.md)
 - [ ] Define the scope for web application testing
 - [ ] Perform controlled web application testing
-- [ ] Publish sanitized findings, risk descriptions, and remediation guidance
+- [ ] Document any findings and remediation guidance from the web application tests
 
 ## Update process
 For each milestone: run the lab, collect safe evidence, add a dedicated document in docs/, update the main README, and commit a descriptive change. Do not publish passwords, tokens, private traffic, virtual machine disks, or proprietary training materials.

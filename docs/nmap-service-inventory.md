@@ -24,3 +24,5 @@ These counts cover one VM and the 1,000 TCP ports tested from Kali that day. UDP
 On November 29, 2026, I followed up on the practice VM’s file-sharing service. Its main SMB account listing returned **35 distinct account names**. That count excludes the tool’s built-in list of candidate names.
 
 The VM advertised **five shares**. In the access check, **one share** could be mapped and its directory listed. All five showed `N/A` for writing, so write permission remained unverified.
+
+On December 2, I used the inventory as a starting point for a [review of vulnerability findings and proposed fixes](vulnerability-scan-triage.md).
