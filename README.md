@@ -4,7 +4,7 @@
 
 A growing, hands-on lab for Windows/Linux administration, networking, security monitoring, and investigation practice. This is an **educational environment**, not a production SOC. The initial phase was completed in November 2026 during practical SOC Analyst and Ethical Hacking training.
 
-> **Latest lab work · December 2, 2026.** I deployed [Wazuh in VirtualBox](docs/wazuh-siem-deployment.md) and verified dashboard access from Windows. In a separate exercise, I [reviewed vulnerability findings on my practice VM](docs/vulnerability-scan-triage.md) and prioritized the fixes. Endpoint enrollment and log ingestion are the next SIEM milestones.
+> **Latest lab work · December 6, 2026.** I [built a Wazuh dashboard for failed SSH logins and tested a custom alert](docs/wazuh-ssh-authentication-monitoring.md). After I added six synthetic failures from one source to a monitored log, Wazuh Discover returned one alert for my rule.
 
 ## What I've built
 
@@ -74,7 +74,7 @@ Read the [detailed troubleshooting case study](docs/troubleshooting.md) and [net
 
 ## Portfolio evidence
 
-The [screenshot collection](screenshots/) contains 31 images covering VM setup, connectivity, local logs, Apache, Wireshark, Wazuh, and scan evidence. The [evidence index](docs/evidence.md) explains each one. Two of the original connectivity tests are shown below.
+The [screenshot collection](screenshots/) contains 35 images covering VM setup, connectivity, local logs, Apache, Wireshark, Wazuh, and scan evidence. The [evidence index](docs/evidence.md) explains each one. Two of the original connectivity tests are shown below.
 
 | Windows → Kali: 4/4 successful | Kali → Windows: 4/4 successful |
 | --- | --- |
@@ -94,7 +94,7 @@ The original setup screenshots also show VM desktops, VirtualBox network setting
 - [ ] Capture traffic between two controlled lab VMs
 - [x] Deploy the [Wazuh appliance](docs/wazuh-siem-deployment.md) and verify dashboard sign-in from Windows
 - [ ] Enroll a lab endpoint and verify that its logs arrive in Wazuh
-- [ ] Develop SIEM dashboards, searches, and alerts
+- [x] Build an [SSH authentication dashboard and verify a custom Wazuh alert](docs/wazuh-ssh-authentication-monitoring.md) from a local sample log
 - [ ] Investigate a simulated incident and document findings
 - [x] Connect a practice VM to a separate host-only network and verify reachability from Kali
 - [x] Inventory the practice VM’s reachable TCP services with Nmap
@@ -107,7 +107,7 @@ Details: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Completed work will be added 
 - The Windows evaluation image displayed an expired evaluation/activation warning. Licensing status needs resolution before continued use.
 - These results were produced in **my own virtual lab**; no third-party systems were tested.
 - Lab VM images, credentials, private data, and internship reports are not included.
-- Wazuh showed zero registered agents at the first sign-in. Endpoint monitoring and incident investigation remain planned.
+- The Wazuh alert test used synthetic SSH events written to a local file. Monitoring a separate endpoint and investigating a simulated incident remain planned.
 
 ## Documentation
 
@@ -120,8 +120,9 @@ Details: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Completed work will be added 
 - [Apache access log analysis](docs/apache-access-log-analysis.md)
 - [Wireshark traffic analysis](docs/wireshark-traffic-analysis.md)
 - [Wazuh appliance deployment and dashboard verification](docs/wazuh-siem-deployment.md)
+- [SSH authentication dashboard and custom Wazuh alert](docs/wazuh-ssh-authentication-monitoring.md)
 - [Vulnerability scan review and remediation priorities](docs/vulnerability-scan-triage.md)
 - [Lab evidence index](docs/evidence.md)
 - [Project roadmap](PROJECT_ROADMAP.md)
 
-**Skills demonstrated:** VirtualBox, Windows, Kali Linux, Linux commands, IPv4 networking, static IPs, ICMP, Windows Firewall, PowerShell elevation, systematic troubleshooting, journalctl, grep, tail, logger, introductory authentication-log interpretation, Wireshark display filters, HTTP and DNS packet analysis, VirtualBox NAT port forwarding, Wazuh setup, vulnerability triage, technical documentation.
+**Skills demonstrated:** VirtualBox, Windows, Kali Linux, Linux commands, IPv4 networking, static IPs, ICMP, Windows Firewall, PowerShell elevation, systematic troubleshooting, journalctl, grep, tail, logger, introductory authentication-log interpretation, Wireshark display filters, HTTP and DNS packet analysis, VirtualBox NAT port forwarding, Wazuh setup, authentication dashboards, correlation rule testing, vulnerability triage, technical documentation.

@@ -24,4 +24,4 @@ Binding the host side to loopback kept the forwarded port local to my Windows ma
 
 ![VirtualBox TCP forwarding rule from host 127.0.0.1 port 8443 to guest port 443](../screenshots/wazuh/loopback-forwarding.png)
 
-My next check is to enroll one lab endpoint, generate a benign test event, and find that event in Wazuh by hostname and timestamp.
+On December 6, I used a monitored log on this appliance to [build an SSH dashboard and verify a custom alert](wazuh-ssh-authentication-monitoring.md). Enrolling a separate endpoint and tracing one of its events remain on my [roadmap](../PROJECT_ROADMAP.md).

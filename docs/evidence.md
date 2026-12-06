@@ -2,7 +2,7 @@
 
 The **13 original setup screenshots** were extracted from the Week 1 SOC Analyst and Ethical Hacking setup reports and published without the original report covers or student identifier.
 
-Six additional screenshots document local Linux log practice on November 18, 2026 and two capture the Apache request test on November 22. Four document the host-only network test. Two Wireshark screenshots from November 29 brought the November total to 27. Three Wazuh screenshots and one scan completion screenshot from December 2 bring the collection to 31. Report headers, student identifiers, and course-completion pages are omitted from the public images.
+Six additional screenshots document local Linux log practice on November 18, 2026 and two capture the Apache request test on November 22. Four document the host-only network test. Two Wireshark screenshots from November 29 brought the November total to 27. The December 2 lab added three Wazuh screenshots and one scan completion screenshot. Four more document the December 6 SSH alert test, bringing the total to 35. Report headers, student identifiers, and course-completion pages are omitted from the public images.
 
 They support the technical claims in the [main README](../README.md), [network configuration](network-configuration.md), and [firewall troubleshooting case study](troubleshooting.md).
 
@@ -41,7 +41,7 @@ They support the technical claims in the [main README](../README.md), [network c
 - Screenshots are from an **isolated educational lab**, not a production environment.
 - The Windows VM displayed an expired evaluation/activation warning; this remains a documented limitation.
 - Private lab addresses (192.168.50.0/24) are included for reproducibility. No passwords, VM disks, or original internship report PDFs are published here.
-- The Wazuh overview records the agent and alert counts at the time of sign-in. Endpoint enrollment and log collection are pending.
+- The December 2 Wazuh overview shows agent and alert counts at first sign-in. The December 6 test shows Wazuh processing records from a local file. Collection from a separate endpoint is pending.
 
 ## Linux log inspection and monitoring — November 18, 2026
 
@@ -102,3 +102,14 @@ The [scan excerpts](../evidence/nmap/2026-11-28-scan-excerpts.txt) include the h
 | [Selected Nmap output](../evidence/nmap/2026-12-02-vulnerability-scan-excerpts.txt) | The December scan covered 1,000 TCP ports on one VM. The excerpt records the two encryption findings, the provisional web result, and a count of script errors. |
 
 [Wazuh deployment walkthrough](wazuh-siem-deployment.md) · [Vulnerability findings and proposed fixes](vulnerability-scan-triage.md)
+
+## SSH dashboard and alert validation — December 6, 2026
+
+| Evidence | What it shows |
+| --- | --- |
+| [SSH authentication dashboard](../screenshots/wazuh/ssh-authentication-dashboard.png) | The seven-day view groups alert records by source IP and time. The panels total seven and eight records respectively. |
+| [Custom rule screenshot](../screenshots/wazuh/ssh-failure-rule.png) · [Rule XML](../configs/wazuh/soc_task12_rules.xml) | Rule 100120 uses base rule 5760 and a same-source threshold of six failures in 600 seconds. |
+| [Synthetic input](../screenshots/wazuh/synthetic-ssh-log.png) | Six SSH failed-password records share the same sample account and source address. |
+| [Indexed alert in Discover](../screenshots/wazuh/ssh-rule-discover.png) | Filtering by rule ID and test source returns one hit in the 15-minute search window. |
+
+[Read the dashboard and alert walkthrough](wazuh-ssh-authentication-monitoring.md)

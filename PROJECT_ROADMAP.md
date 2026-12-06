@@ -33,8 +33,9 @@ Linux journal practice documented on November 18, 2026: [walkthrough and screens
 - [x] Configure local access and [verify dashboard sign-in and agent status](docs/wazuh-siem-deployment.md)
 - [ ] Review resource requirements for endpoint monitoring on the 16 GB host
 - [ ] Enroll a lab endpoint and verify that a test event arrives in Wazuh
-- [ ] Verify log ingestion from both Windows and Linux
-- [ ] Create and test custom dashboards and alerts
+- [ ] Verify log ingestion from separate Windows and Linux endpoints
+- [x] Build an [SSH failure dashboard](docs/wazuh-ssh-authentication-monitoring.md#building-the-dashboard) grouped by source IP and time
+- [x] Test a [same-source correlation rule](configs/wazuh/soc_task12_rules.xml) with six synthetic records in a monitored local log and [verify the indexed alert](docs/wazuh-ssh-authentication-monitoring.md#testing-the-rule)
 
 ## Phase 5: Security investigation — PLANNED
 - [ ] Investigate suspicious activity from a controlled lab exercise or shareable dataset
