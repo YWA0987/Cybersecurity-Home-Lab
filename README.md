@@ -8,6 +8,7 @@ A growing, hands-on lab for Windows/Linux administration, networking, security m
 
 | December 2026 | What I learned |
 | --- | --- |
+| [Dec 13–14 · Password policy and sign-in monitoring](docs/password-policy-review.md) | I reviewed three services and documented why a connection error alone can’t establish that a password was rejected. |
 | [Dec 13 · Windows logon investigation](docs/windows-logon-investigation.md) | I traced one failed sign-in to a local password error. The only success with a visible timestamp came 5 minutes and 16 seconds earlier. |
 | [Dec 11 · Reflected and stored XSS](docs/dvwa-xss-review.md) | I compared a greeting with a saved guestbook comment and documented what persisted after a reload. |
 | [Dec 9 · SQL injection and data exposure](docs/dvwa-data-protection.md) | I reviewed why a name lookup could return sensitive fields and proposed limits on database access. |
@@ -108,6 +109,7 @@ The original setup screenshots also show VM desktops, VirtualBox network setting
 - [x] Inventory the practice VM’s reachable TCP services with Nmap
 - [x] Review the practice VM’s [scanner findings and remediation priorities](docs/vulnerability-scan-triage.md)
 - [x] Review database exposure and unsafe browser output in DVWA and propose fixes
+- [x] Review authentication evidence and propose password policy and monitoring improvements
 - [ ] Verify the proposed fixes in a repaired lab application
 
 Details: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Completed work will be added in new commits with supporting evidence.
@@ -136,6 +138,7 @@ Details: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Completed work will be added 
 - [Vulnerability scan review and remediation priorities](docs/vulnerability-scan-triage.md)
 - [DVWA · SQL injection and data exposure](docs/dvwa-data-protection.md)
 - [DVWA · Reflected and stored XSS](docs/dvwa-xss-review.md)
+- [Password policy and sign-in monitoring](docs/password-policy-review.md)
 - [Lab evidence index](docs/evidence.md)
 - [Project roadmap](PROJECT_ROADMAP.md)
 

@@ -135,3 +135,7 @@ Both images show normal behavior for comparison. The write-ups summarize the oth
 | [Success network fields](../screenshots/windows-logons/success-network.png) | A separate success excerpt shows dashes for the workstation, address and port. |
 
 The failure time, reason and source all describe the same 8:31:55 PM event. I counted that failure once in the [Windows logon investigation](windows-logon-investigation.md).
+
+## Password policy and sign-in monitoring — December 13–14, 2026
+
+The [authentication review](password-policy-review.md) compares a local web client error, an SSH connection failure and an incomplete FTP activity record. None confirmed account access. I summarized the observations in a table and kept the raw terminal captures private. The proposed controls remain untested.

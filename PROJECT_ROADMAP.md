@@ -54,6 +54,8 @@ I reviewed the [Linux journal](docs/linux-log-analysis.md) on November 18 and th
 - [x] Compare the lookup results with the source and document [SQL injection impact and proposed fixes](docs/dvwa-data-protection.md)
 - [x] Compare [reflected and stored XSS](docs/dvwa-xss-review.md) and document safe rendering recommendations
 - [ ] Verify normal behavior and data protection after remediation
+- [x] Review [authentication evidence and password policy](docs/password-policy-review.md) across DVWA, SSH and FTP
+- [ ] Verify MFA, login throttling and authentication logging after implementation
 
 ## Update process
 For each milestone: run the lab, collect safe evidence, add a dedicated document in docs/, update the main README, and commit a descriptive change. Do not publish passwords, tokens, private traffic, virtual machine disks, or proprietary training materials.
