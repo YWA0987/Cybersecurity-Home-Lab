@@ -15,11 +15,12 @@ This is a **living checklist**, not a list of completed experience. Each future 
 - [x] Read plain-text logs with cat, less, tail, and grep
 - [x] Use journalctl when expected auth.log and syslog files are absent
 - [x] Search the current journal for a local sudo authentication failure
-- [ ] Use Windows Event Viewer to inspect relevant security and system events
+- [x] Compare [Windows Security events 4624 and 4625](docs/windows-logon-investigation.md) in Event Viewer
+- [ ] Inspect the Windows System log
 - [x] Generate a safe local journal event with logger and verify it in journalctl -f
 - [x] Trace a local HTTP request and interpret the corresponding [Apache access-log entry](docs/apache-access-log-analysis.md)
 
-Linux journal practice documented on November 18, 2026: [walkthrough and screenshots](docs/linux-log-analysis.md). Windows Event Viewer work remains pending.
+I reviewed the [Linux journal](docs/linux-log-analysis.md) on November 18 and the Windows Security log on December 13, 2026. Both reviews used local logs.
 
 ## Phase 3: Wireshark — IN PROGRESS
 
@@ -37,9 +38,11 @@ Linux journal practice documented on November 18, 2026: [walkthrough and screens
 - [x] Build an [SSH failure dashboard](docs/wazuh-ssh-authentication-monitoring.md#building-the-dashboard) grouped by source IP and time
 - [x] Test a [same-source correlation rule](configs/wazuh/soc_task12_rules.xml) with six synthetic records in a monitored local log and [verify the indexed alert](docs/wazuh-ssh-authentication-monitoring.md#testing-the-rule)
 
-## Phase 5: Security investigation — PLANNED
-- [ ] Investigate suspicious activity from a controlled lab exercise or shareable dataset
-- [ ] Document evidence, timeline, reasoning, and uncertainty
+## Phase 5: Security investigation — IN PROGRESS
+
+- [x] Investigate two failed sign-ins in a controlled Windows lab
+- [x] Document the [event timeline](docs/windows-logon-investigation.md#timeline), source attribution and gaps in the evidence
+- [ ] Compare the second failure with later successes using complete event records
 - [ ] Write a professional incident report with suggested mitigations
 
 ## Optional ethical hacking track — IN PROGRESS
@@ -47,9 +50,10 @@ Linux journal practice documented on November 18, 2026: [walkthrough and screens
 - [x] Identify the practice VM and document its [TCP service inventory](docs/nmap-service-inventory.md)
 - [x] Compare the advertised SMB shares with [verified directory-listing access](docs/nmap-service-inventory.md#smb-share-visibility-and-permissions)
 - [x] Review the practice VM scan and [prioritize findings and proposed fixes](docs/vulnerability-scan-triage.md)
-- [ ] Define the scope for web application testing
-- [ ] Perform controlled web application testing
-- [ ] Document any findings and remediation guidance from the web application tests
+- [x] Limit the web application exercises to my local DVWA instance
+- [x] Compare the lookup results with the source and document [SQL injection impact and proposed fixes](docs/dvwa-data-protection.md)
+- [x] Compare [reflected and stored XSS](docs/dvwa-xss-review.md) and document safe rendering recommendations
+- [ ] Verify normal behavior and data protection after remediation
 
 ## Update process
 For each milestone: run the lab, collect safe evidence, add a dedicated document in docs/, update the main README, and commit a descriptive change. Do not publish passwords, tokens, private traffic, virtual machine disks, or proprietary training materials.

@@ -1,10 +1,17 @@
 # Virtualized Cybersecurity Home Lab
 
-**VirtualBox · Kali Linux · Windows 11 · IPv4 Networking · Windows Firewall · Linux Logs · Nmap · Wireshark · Wazuh**
+**VirtualBox · Kali Linux · Windows 11 · IPv4 Networking · Windows Firewall · Event Viewer · Linux Logs · Nmap · Wireshark · Wazuh · DVWA**
 
 A growing, hands-on lab for Windows/Linux administration, networking, security monitoring, and investigation practice. This is an **educational environment**, not a production SOC. The initial phase was completed in November 2026 during practical SOC Analyst and Ethical Hacking training.
 
-> **Latest lab work · December 6, 2026.** I [built a Wazuh dashboard for failed SSH logins and tested a custom alert](docs/wazuh-ssh-authentication-monitoring.md). After I added six synthetic failures from one source to a monitored log, Wazuh Discover returned one alert for my rule.
+## Recent lab work
+
+| December 2026 | What I learned |
+| --- | --- |
+| [Dec 13 · Windows logon investigation](docs/windows-logon-investigation.md) | I traced one failed sign-in to a local password error. The only success with a visible timestamp came 5 minutes and 16 seconds earlier. |
+| [Dec 11 · Reflected and stored XSS](docs/dvwa-xss-review.md) | I compared a greeting with a saved guestbook comment and documented what persisted after a reload. |
+| [Dec 9 · SQL injection and data exposure](docs/dvwa-data-protection.md) | I reviewed why a name lookup could return sensitive fields and proposed limits on database access. |
+| [Dec 6 · Wazuh SSH dashboard and alert](docs/wazuh-ssh-authentication-monitoring.md) | I verified that six synthetic failures from one source produced one indexed alert for my custom rule. |
 
 ## What I've built
 
@@ -74,7 +81,7 @@ Read the [detailed troubleshooting case study](docs/troubleshooting.md) and [net
 
 ## Portfolio evidence
 
-The [screenshot collection](screenshots/) contains 35 images covering VM setup, connectivity, local logs, Apache, Wireshark, Wazuh, and scan evidence. The [evidence index](docs/evidence.md) explains each one. Two of the original connectivity tests are shown below.
+The [screenshot collection](screenshots/) contains 43 images covering VM setup, connectivity, Linux and Windows logs, Apache, Wireshark, Wazuh, scan evidence, and DVWA. The [evidence index](docs/evidence.md) explains each one. Two of the original connectivity tests are shown below.
 
 | Windows → Kali: 4/4 successful | Kali → Windows: 4/4 successful |
 | --- | --- |
@@ -89,16 +96,19 @@ The original setup screenshots also show VM desktops, VirtualBox network setting
 - [x] Diagnose firewall restrictions and verify bidirectional ICMP
 - [x] Configure Kali's separate NAT connection for package updates
 - [x] Practice local Linux log inspection and verify a live journal test event
-- [ ] Inspect Windows security and system events
+- [x] Review Windows Security events 4624 and 4625 in Event Viewer
+- [ ] Inspect the Windows System log
 - [x] Capture and interpret Firefox HTTP and DNS traffic on Kali in [Wireshark](docs/wireshark-traffic-analysis.md)
 - [ ] Capture traffic between two controlled lab VMs
 - [x] Deploy the [Wazuh appliance](docs/wazuh-siem-deployment.md) and verify dashboard sign-in from Windows
 - [ ] Enroll a lab endpoint and verify that its logs arrive in Wazuh
 - [x] Build an [SSH authentication dashboard and verify a custom Wazuh alert](docs/wazuh-ssh-authentication-monitoring.md) from a local sample log
-- [ ] Investigate a simulated incident and document findings
+- [x] Build a [Windows logon timeline](docs/windows-logon-investigation.md) and document the limits of the evidence
 - [x] Connect a practice VM to a separate host-only network and verify reachability from Kali
 - [x] Inventory the practice VM’s reachable TCP services with Nmap
 - [x] Review the practice VM’s [scanner findings and remediation priorities](docs/vulnerability-scan-triage.md)
+- [x] Review database exposure and unsafe browser output in DVWA and propose fixes
+- [ ] Verify the proposed fixes in a repaired lab application
 
 Details: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Completed work will be added in new commits with supporting evidence.
 
@@ -107,7 +117,8 @@ Details: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Completed work will be added 
 - The Windows evaluation image displayed an expired evaluation/activation warning. Licensing status needs resolution before continued use.
 - These results were produced in **my own virtual lab**; no third-party systems were tested.
 - Lab VM images, credentials, private data, and internship reports are not included.
-- The Wazuh alert test used synthetic SSH events written to a local file. Monitoring a separate endpoint and investigating a simulated incident remain planned.
+- I reviewed Windows sign-ins directly in Event Viewer. The Wazuh alert test used a separate local file of synthetic SSH events. Endpoint enrollment is still pending.
+- Both DVWA reviews cover a deliberately vulnerable training application. The proposed fixes still need implementation and testing.
 
 ## Documentation
 
@@ -116,13 +127,16 @@ Details: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Completed work will be added 
 - [Nmap service inventory and SMB share permissions](docs/nmap-service-inventory.md)
 - [Firewall troubleshooting walkthrough](docs/troubleshooting.md)
 - [Windows 11 VM black screen during startup](docs/windows-vm-boot-troubleshooting.md)
+- [Windows logon investigation and event timeline](docs/windows-logon-investigation.md)
 - [Linux log analysis and live monitoring](docs/linux-log-analysis.md)
 - [Apache access log analysis](docs/apache-access-log-analysis.md)
 - [Wireshark traffic analysis](docs/wireshark-traffic-analysis.md)
 - [Wazuh appliance deployment and dashboard verification](docs/wazuh-siem-deployment.md)
 - [SSH authentication dashboard and custom Wazuh alert](docs/wazuh-ssh-authentication-monitoring.md)
 - [Vulnerability scan review and remediation priorities](docs/vulnerability-scan-triage.md)
+- [DVWA · SQL injection and data exposure](docs/dvwa-data-protection.md)
+- [DVWA · Reflected and stored XSS](docs/dvwa-xss-review.md)
 - [Lab evidence index](docs/evidence.md)
 - [Project roadmap](PROJECT_ROADMAP.md)
 
-**Skills demonstrated:** VirtualBox, Windows, Kali Linux, Linux commands, IPv4 networking, static IPs, ICMP, Windows Firewall, PowerShell elevation, systematic troubleshooting, journalctl, grep, tail, logger, introductory authentication-log interpretation, Wireshark display filters, HTTP and DNS packet analysis, VirtualBox NAT port forwarding, Wazuh setup, authentication dashboards, correlation rule testing, vulnerability triage, technical documentation.
+**Skills demonstrated:** VirtualBox, Windows, Kali Linux, Linux commands, IPv4 networking, static IPs, ICMP, Windows Firewall, PowerShell elevation, systematic troubleshooting, journalctl, grep, tail, logger, Windows Security log analysis, event timelines, Wireshark display filters, HTTP and DNS packet analysis, VirtualBox NAT port forwarding, Wazuh setup, authentication dashboards, correlation rule testing, vulnerability triage, web application remediation planning, technical documentation.

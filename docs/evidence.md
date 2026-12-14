@@ -2,7 +2,7 @@
 
 The **13 original setup screenshots** were extracted from the Week 1 SOC Analyst and Ethical Hacking setup reports and published without the original report covers or student identifier.
 
-Six additional screenshots document local Linux log practice on November 18, 2026 and two capture the Apache request test on November 22. Four document the host-only network test. Two Wireshark screenshots from November 29 brought the November total to 27. The December 2 lab added three Wazuh screenshots and one scan completion screenshot. Four more document the December 6 SSH alert test, bringing the total to 35. Report headers, student identifiers, and course-completion pages are omitted from the public images.
+The collection now includes **43 screenshots**. The 27 images from November cover setup, networking, Linux and Apache logs, and Wireshark. The 16 images from December cover Wazuh, scan completion, DVWA and Windows Event Viewer. The public excerpts omit report headers, student identifiers and course-completion pages.
 
 They support the technical claims in the [main README](../README.md), [network configuration](network-configuration.md), and [firewall troubleshooting case study](troubleshooting.md).
 
@@ -113,3 +113,25 @@ The [scan excerpts](../evidence/nmap/2026-11-28-scan-excerpts.txt) include the h
 | [Indexed alert in Discover](../screenshots/wazuh/ssh-rule-discover.png) | Filtering by rule ID and test source returns one hit in the 15-minute search window. |
 
 [Read the dashboard and alert walkthrough](wazuh-ssh-authentication-monitoring.md)
+
+## DVWA application reviews — December 9 and 11, 2026
+
+| Evidence | What it shows |
+| --- | --- |
+| [Name lookup](../screenshots/dvwa/name-lookup.png) | The ordinary lookup returned one sample name. [Database exposure review](dvwa-data-protection.md) |
+| [Guestbook](../screenshots/dvwa/guestbook.png) | Two ordinary saved comments show how the page retains text. [Reflected and stored XSS review](dvwa-xss-review.md) |
+
+Both images show normal behavior for comparison. The write-ups summarize the other results without publishing sensitive values or executable inputs.
+
+## Windows logon investigation — December 13, 2026
+
+| Evidence | What it shows |
+| --- | --- |
+| [Filtered failures](../screenshots/windows-logons/failed-logons.png) | Two visible 4625 entries dated December 13. The time column is truncated. |
+| [Successful logon](../screenshots/windows-logons/success-time.png) | Event 4624 at 8:26:39 PM. |
+| [Failed logon](../screenshots/windows-logons/failure-time.png) | Event 4625 at 8:31:55 PM, 5 minutes and 16 seconds after the success. |
+| [Failure reason](../screenshots/windows-logons/failure-reason.png) | Substatus `0xC000006A` identifies an incorrect password. |
+| [Failure source](../screenshots/windows-logons/failure-source.png) | The detailed failure shows the loopback address and port 0. |
+| [Success network fields](../screenshots/windows-logons/success-network.png) | A separate success excerpt shows dashes for the workstation, address and port. |
+
+The failure time, reason and source all describe the same 8:31:55 PM event. I counted that failure once in the [Windows logon investigation](windows-logon-investigation.md).
