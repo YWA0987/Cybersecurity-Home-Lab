@@ -8,6 +8,7 @@ A growing, hands-on lab for Windows/Linux administration, networking, security m
 
 | December 2026 | What I learned |
 | --- | --- |
+| [Dec 16 · Software integrity and account access](docs/vulnerability-scan-triage.md#software-integrity-and-account-access) | I confirmed a regular sign-in and explained why the software’s origin remained unverified. |
 | [Dec 13–14 · Password policy and sign-in monitoring](docs/password-policy-review.md) | I reviewed three services and documented why a connection error alone can’t establish that a password was rejected. |
 | [Dec 13 · Windows logon investigation](docs/windows-logon-investigation.md) | I traced one failed sign-in to a local password error. The only success with a visible timestamp came 5 minutes and 16 seconds earlier. |
 | [Dec 11 · Reflected and stored XSS](docs/dvwa-xss-review.md) | I compared a greeting with a saved guestbook comment and documented what persisted after a reload. |

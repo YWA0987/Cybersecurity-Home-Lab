@@ -50,6 +50,7 @@ I reviewed the [Linux journal](docs/linux-log-analysis.md) on November 18 and th
 - [x] Identify the practice VM and document its [TCP service inventory](docs/nmap-service-inventory.md)
 - [x] Compare the advertised SMB shares with [verified directory-listing access](docs/nmap-service-inventory.md#smb-share-visibility-and-permissions)
 - [x] Review the practice VM scan and [prioritize findings and proposed fixes](docs/vulnerability-scan-triage.md)
+- [x] Document the difference between [software integrity and account access](docs/vulnerability-scan-triage.md#software-integrity-and-account-access) in the December 16 review
 - [x] Limit the web application exercises to my local DVWA instance
 - [x] Compare the lookup results with the source and document [SQL injection impact and proposed fixes](docs/dvwa-data-protection.md)
 - [x] Compare [reflected and stored XSS](docs/dvwa-xss-review.md) and document safe rendering recommendations

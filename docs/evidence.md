@@ -139,3 +139,7 @@ The failure time, reason and source all describe the same 8:31:55 PM event. I co
 ## Password policy and sign-in monitoring — December 13–14, 2026
 
 The [authentication review](password-policy-review.md) compares a local web client error, an SSH connection failure and an incomplete FTP activity record. None confirmed account access. I summarized the observations in a table and kept the raw terminal captures private. The proposed controls remain untested.
+
+## Software integrity and account access — December 16, 2026
+
+The [follow-up review](vulnerability-scan-triage.md#software-integrity-and-account-access) separates the reported software version, anonymous access and an ordinary account sign-in. I summarized these observations without publishing account details or raw terminal output.
