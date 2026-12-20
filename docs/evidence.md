@@ -143,3 +143,7 @@ The [authentication review](password-policy-review.md) compares a local web clie
 ## Software integrity and account access — December 16, 2026
 
 The [follow-up review](vulnerability-scan-triage.md#software-integrity-and-account-access) separates the reported software version, anonymous access and an ordinary account sign-in. I summarized these observations without publishing account details or raw terminal output.
+
+## Password storage and sensitive lab results — December 19, 2026
+
+The [password storage review](password-storage-review.md) summarizes a separate exercise with locally generated sample data. I omitted the source files and terminal captures because the output included a readable sample password.

@@ -24,6 +24,8 @@ I’d pair that policy with three safeguards.
 - **Limit the impact of an exposed account.** Separate administrative access from everyday accounts and grant only the permissions each role needs.
 - **Protect credentials.** Use supported, encrypted services and store passwords with salted, adaptive hashing.
 
+In a [December 19 follow-up](password-storage-review.md), I looked at the risks that remain when stored password records or lab results are exposed.
+
 ## What I’d want to see in the logs
 
 I’d compare the account, source, service, timestamp and outcome of each event. A successful login after repeated failures would merit review. In my separate [Windows investigation](windows-logon-investigation.md#timeline), the two timestamps told a different story. The successful sign-in came **5 minutes and 16 seconds before** the documented failure.

@@ -18,6 +18,8 @@ I compared the results of a name lookup with the application code behind it. A p
 
 The exposed hashes raised a separate question about password storage. I would review whether the application uses modern, salted password hashing. The evidence shows no password recovery, account access or changes to stored data.
 
+I explored [password storage and evidence handling](password-storage-review.md) with a separate local sample on December 19.
+
 ## What I would change
 
 In the source excerpt I reviewed, the application mixed user input into the SQL statement and could print database errors on the page. I'd prioritize three changes.

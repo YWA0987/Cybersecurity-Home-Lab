@@ -56,6 +56,7 @@ I reviewed the [Linux journal](docs/linux-log-analysis.md) on November 18 and th
 - [x] Compare [reflected and stored XSS](docs/dvwa-xss-review.md) and document safe rendering recommendations
 - [ ] Verify normal behavior and data protection after remediation
 - [x] Review [authentication evidence and password policy](docs/password-policy-review.md) across DVWA, SSH and FTP
+- [x] Review [password storage and safe handling of lab results](docs/password-storage-review.md) using local sample data
 - [ ] Verify MFA, login throttling and authentication logging after implementation
 
 ## Update process
